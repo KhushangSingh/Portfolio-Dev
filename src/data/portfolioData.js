@@ -107,11 +107,11 @@ export const PROJECTS = [
       { text: 'Hybrid ' },
       { text: 'microservice social discovery platform', emphasis: 'bold' },
       { text: ' uniting a ' },
-      { text: 'MERN REST core', emphasis: 'italic' },
+      { text: 'MERN REST core', emphasis: 'bold' },
       { text: ' with a ' },
       { text: 'Python ML engine', emphasis: 'bold' },
       { text: ' for low-latency recommendations, ' },
-      { text: 'semantic search', emphasis: 'italic' },
+      { text: 'semantic search', emphasis: 'bold' },
       { text: ' plus shared watch histories.' }
     ],
     stackLine: 'MongoDB · Express · React · Node.js · Python Flask · Render',
@@ -159,10 +159,10 @@ export const PROJECTS = [
     description:
       'Real-time hackathon and student team-matching platform featuring skill-verified discovery and a Socket.io-driven Request & Approval onboarding pipeline.',
     summaryRuns: [
-      { text: 'Real-time ', emphasis: 'italic' },
+      { text: 'Real-time ' },
       { text: 'hackathon & student team-matching platform', emphasis: 'bold' },
       { text: ' featuring ' },
-      { text: 'skill-verified discovery', emphasis: 'italic' },
+      { text: 'skill-verified discovery', emphasis: 'bold' },
       { text: ' and a ' },
       { text: 'Socket.io-driven Request & Approval', emphasis: 'bold' },
       { text: ' onboarding pipeline.' }
@@ -213,11 +213,11 @@ export const PROJECTS = [
       { text: 'Open-source ' },
       { text: 'React/Next.js glassmorphic component library', emphasis: 'bold' },
       { text: ' published on ' },
-      { text: 'npm', emphasis: 'italic' },
+      { text: 'npm', emphasis: 'bold' },
       { text: ', paired with ' },
       { text: 'companion VS Code scaffolding extensions', emphasis: 'bold' },
       { text: ' and ' },
-      { text: 'zero-bloat TypeScript primitives', emphasis: 'italic' },
+      { text: 'zero-bloat TypeScript primitives', emphasis: 'bold' },
       { text: '.' }
     ],
     stackLine: 'React · Next.js · TypeScript · Tailwind CSS · npm · VS Code API',
@@ -266,7 +266,7 @@ export const PROJECTS = [
       { text: 'Full-stack ' },
       { text: 'developer resource hub', emphasis: 'bold' },
       { text: ' with custom ' },
-      { text: 'domain tagging', emphasis: 'italic' },
+      { text: 'domain tagging', emphasis: 'bold' },
       { text: ' and private notes, paired with a ' },
       { text: 'Google Chrome Extension', emphasis: 'bold' },
       { text: ' for one-click cloud tab capture.' }
@@ -365,11 +365,28 @@ export const CREDENTIALS = [
     validationNumber: '307fc783314545edb5e03302382baa41',
     image: '/images/certs/aws-certified-ai-practitioner-certificate.png',
     summary:
-      'Certification validating practical knowledge of artificial intelligence, machine learning, generative AI workflows plus governance across managed AWS services.',
+      'Validated foundational fluency in AI, machine learning and generative AI workflows across managed AWS services.',
     highlights: [
-      'Generative AI and foundation model integration patterns using Amazon Bedrock and SageMaker.',
-      'Responsible AI principles, model evaluation, prompt design alongside cost/security controls.',
-      'Mapping product requirements to managed ML pipelines and retrieval-augmented architectures.'
+      {
+        title: 'AI & ML Core',
+        detail: 'Supervised, unsupervised and reinforcement learning fundamentals'
+      },
+      {
+        title: 'Generative AI',
+        detail: 'Transformer concepts, diffusion models and multimodal generation'
+      },
+      {
+        title: 'AWS AI Services',
+        detail: 'Amazon Bedrock, SageMaker and Amazon Q service selection'
+      },
+      {
+        title: 'Prompt Engineering',
+        detail: 'Zero-shot, few-shot and retrieval-augmented generation (RAG)'
+      },
+      {
+        title: 'Responsible AI',
+        detail: 'Bias detection, guardrail policies, privacy and cost governance'
+      }
     ],
     verificationUrl: 'https://aws.amazon.com/verification',
     verificationLabel: 'Verify on AWS'
@@ -383,11 +400,28 @@ export const CREDENTIALS = [
     date: 'Issued Dec 30, 2025',
     image: '/images/certs/aws-cloud-support-associate.png',
     summary:
-      'Seven-course professional certificate covering cloud support workflows, infrastructure troubleshooting, networking, security fundamentals plus Python automation on AWS.',
+      'Seven-course AWS specialization focused on core cloud infrastructure, operations troubleshooting and Python automation.',
     highlights: [
-      'AWS cloud essentials, IAM troubleshooting, networking diagnostics plus infrastructure support.',
-      'Python scripting for serverless workflows and operational automation on AWS.',
-      'Cloud workload migration guidance and production issue triage.'
+      {
+        title: 'Cloud Infrastructure',
+        detail: 'EC2 compute instances, S3 storage classes and AWS global architecture'
+      },
+      {
+        title: 'Identity & Security',
+        detail: 'IAM roles, least-privilege policies and KMS key management'
+      },
+      {
+        title: 'Cloud Networking',
+        detail: 'VPC subnets, security groups, Route 53 DNS and load balancing'
+      },
+      {
+        title: 'Support & Diagnostics',
+        detail: 'CloudWatch metrics, log analysis and production incident triage'
+      },
+      {
+        title: 'Python Automation',
+        detail: 'AWS Lambda scripting and boto3 operational workflows'
+      }
     ],
     verificationUrl: 'https://coursera.org/verify/professional-cert/UHMXCTX9ODYC',
     verificationLabel: 'Verify on Coursera'
@@ -402,11 +436,32 @@ export const CREDENTIALS = [
     validationNumber: 'UC-1dfb01bc-0c97-4def-9861-ad939a306fb3',
     image: '/images/certs/fullstack-web-development.jpg',
     summary:
-      'Comprehensive full-stack web engineering curriculum spanning modern frontend interfaces, RESTful Node.js/Express backends, authentication plus SQL/NoSQL data modeling.',
+      '61.5-hour web engineering curriculum covering responsive frontend UI, RESTful backend services and database modeling.',
     highlights: [
-      'Responsive UI development with modern JavaScript, React components alongside styling systems.',
-      'Backend API design, middleware architecture plus authentication using Node.js and Express.',
-      'Database design, querying alongside end-to-end deployment workflows.'
+      {
+        title: 'Frontend Markup & Styling',
+        detail: 'Semantic HTML5, responsive CSS3, Flexbox, Grid and Bootstrap'
+      },
+      {
+        title: 'JavaScript & React',
+        detail: 'ES6+ DOM engineering, React hooks and reusable component state'
+      },
+      {
+        title: 'Backend Runtimes',
+        detail: 'Node.js runtime patterns and Express.js REST API routing'
+      },
+      {
+        title: 'Databases & Modeling',
+        detail: 'PostgreSQL relational schemas, SQL queries and EJS templating'
+      },
+      {
+        title: 'Auth & Security',
+        detail: 'Session cookies, OAuth 2.0 flows and credential hashing'
+      },
+      {
+        title: 'Version Control & APIs',
+        detail: 'Git CLI workflows, REST API integration and production deployment'
+      }
     ],
     verificationUrl: 'https://ude.my/UC-1dfb01bc-0c97-4def-9861-ad939a306fb3',
     verificationLabel: 'Verify on Udemy'
@@ -420,11 +475,24 @@ export const CREDENTIALS = [
     date: 'Issued Nov 12, 2025',
     image: '/images/certs/google-cloud-llm.png',
     summary:
-      'Foundational Google Cloud credential covering large language model architectures, real-world enterprise use cases plus prompt tuning workflows.',
+      'Google Cloud credential covering large language model behavior, prompt design strategies and enterprise AI adoption.',
     highlights: [
-      'Core LLM capabilities, instruction tuning and context-window trade-offs.',
-      'Prompt engineering patterns for summarization, extraction and code assistance.',
-      'Integrating Google Cloud generative AI tooling into product workflows.'
+      {
+        title: 'LLM Architecture',
+        detail: 'Pre-training, fine-tuning objectives and context-window trade-offs'
+      },
+      {
+        title: 'Prompt Engineering',
+        detail: 'Structured prompting for summarization, extraction and code tasks'
+      },
+      {
+        title: 'Model Adaptation',
+        detail: 'Instruction tuning methods and domain-specific model selection'
+      },
+      {
+        title: 'Cloud AI Tooling',
+        detail: 'Vertex AI Studio workflows for rapid generative AI prototyping'
+      }
     ],
     verificationUrl: 'https://coursera.org/verify/L1G6R2XQS6ZJ',
     verificationLabel: 'Verify on Coursera'
@@ -438,11 +506,28 @@ export const CREDENTIALS = [
     date: 'Issued Jun 22, 2024',
     image: '/images/certs/google-ux-design.png',
     summary:
-      'Seven-course Google career certificate focused on user-centered product design, wireframing, interactive Figma prototyping, usability research plus design systems.',
+      'Seven-course product design specialization focused on end-to-end UX research, wireframing and Figma design systems.',
     highlights: [
-      'User research, problem definition, information architecture alongside usability testing.',
-      'High-fidelity design systems and interactive responsive prototypes in Figma.',
-      'Translating accessibility standards and design craft into production frontend UI.'
+      {
+        title: 'UX Research',
+        detail: 'User interviews, empathy maps, personas and problem framing'
+      },
+      {
+        title: 'Information Architecture',
+        detail: 'Task flows, sitemaps and structured multi-screen navigation'
+      },
+      {
+        title: 'Wireframing & Prototyping',
+        detail: 'Low-to-high fidelity interactive responsive prototypes in Figma'
+      },
+      {
+        title: 'Visual Design Systems',
+        detail: 'Typography hierarchy, grid spacing and reusable component tokens'
+      },
+      {
+        title: 'Usability & Accessibility',
+        detail: 'Moderated usability testing, WCAG contrast and assistive audits'
+      }
     ],
     verificationUrl: 'https://coursera.org/verify/professional-cert/CZ3FPEDRYFT2',
     verificationLabel: 'Verify on Coursera'
@@ -456,11 +541,28 @@ export const CREDENTIALS = [
     date: 'Issued Dec 31, 2025',
     image: '/images/certs/google-project-management.png',
     summary:
-      'Seven-course professional credential covering Agile Scrum delivery, sprint scoping, risk mitigation alongside cross-functional product execution.',
+      'Seven-course execution credential focused on Agile Scrum delivery, project scoping and structured risk tracking.',
     highlights: [
-      'Agile ceremonies, backlog prioritization and iterative software milestone planning.',
-      'Project scoping, stakeholder communication and structured risk management.',
-      'Bridging engineering schedules with clear product delivery workflows.'
+      {
+        title: 'Agile & Scrum',
+        detail: 'Sprint planning, backlog prioritization and iterative retrospectives'
+      },
+      {
+        title: 'Project Initiation',
+        detail: 'Scope definition, project charters and milestone roadmaps'
+      },
+      {
+        title: 'Risk Management',
+        detail: 'Dependency mapping, blocker mitigation and contingency plans'
+      },
+      {
+        title: 'Stakeholder Alignment',
+        detail: 'Status reporting, clear documentation and cross-team handoffs'
+      },
+      {
+        title: 'Quality & Delivery',
+        detail: 'Acceptance criteria verification and launch readiness checklists'
+      }
     ],
     verificationUrl: 'https://coursera.org/verify/professional-cert/ACRROX4GT3O0',
     verificationLabel: 'Verify on Coursera'

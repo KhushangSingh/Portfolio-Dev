@@ -46,7 +46,7 @@ export function SectionHeading({ children, className = '' }) {
       className={`inline-flex items-stretch gap-3.5 text-3xl leading-[1.06] font-extrabold tracking-tight text-[var(--ink)] sm:gap-4 sm:text-4xl lg:text-[2.85rem] ${className}`}
     >
       <span
-        className="my-[0.04em] w-[5px] shrink-0 self-stretch rounded-full bg-[#9CA3AF] sm:w-[6px]"
+        className="my-[0.04em] w-[5px] shrink-0 self-stretch bg-[#9CA3AF] sm:w-[6px]"
         aria-hidden="true"
       />
       <RevealLine inView duration={0.62}>

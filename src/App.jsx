@@ -21,9 +21,9 @@ import DetailModal from './components/DetailModal';
 import { PROFILE } from './data/portfolioData';
 
 function getInitialTheme() {
-  if (typeof window === 'undefined') return 'dark';
-  const stored = window.localStorage.getItem('theme');
-  return stored === 'light' ? 'light' : 'dark';
+  if (typeof window === 'undefined') return 'light';
+  const stored = window.localStorage.getItem('ks-theme');
+  return stored === 'dark' ? 'dark' : 'light';
 }
 
 export default function App() {
@@ -39,7 +39,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    window.localStorage.setItem('theme', theme);
+    window.localStorage.setItem('ks-theme', theme);
   }, [theme]);
 
   useEffect(() => {

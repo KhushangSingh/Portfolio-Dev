@@ -203,8 +203,9 @@ export default function DetailModal({ selection, onClose }) {
   }, [selection, onClose]);
 
   return (
-    <AnimatePresence>
-      {selection && item && (
+    <>
+      <AnimatePresence>
+        {selection && item && (
         <>
           <motion.div
             key="detail-modal-backdrop"
@@ -325,7 +326,7 @@ export default function DetailModal({ selection, onClose }) {
                       <div className="border-t border-[var(--border)] pt-3.5">
                         <h3 className="mb-2.5 text-[11px] font-semibold tracking-wide text-[var(--ink-subtle)] uppercase">
                           <RevealLine delay={0.14} duration={0.45}>
-                            {isProject ? 'Key Build Highlights' : 'Validated Domains'}
+                            {isProject ? 'Key Build Highlights' : 'Learned & Verified Skills'}
                           </RevealLine>
                         </h3>
                         <ul className="space-y-2.5">
@@ -451,14 +452,7 @@ export default function DetailModal({ selection, onClose }) {
                           >
                             <RevealLine delay={0.32} duration={0.42}>
                               <span className="inline-flex items-center gap-1.5">
-                                {redirectFeedback && (
-                                  <Check size={13} strokeWidth={2.25} className="text-[#D1D5DB]" />
-                                )}
-                                <span>
-                                  {redirectFeedback
-                                    ? 'Code Copied · Opening Verify'
-                                    : item.verificationLabel || 'Verify'}
-                                </span>
+                                <span>{item.verificationLabel || 'Verify'}</span>
                                 <ArrowUpRight
                                   size={14}
                                   strokeWidth={2}
@@ -473,31 +467,31 @@ export default function DetailModal({ selection, onClose }) {
                   </div>
                 )}
 
-                <AnimatePresence>
-                  {redirectFeedback && (
-                    <motion.div
-                      key="aws-redirect-toast"
-                      role="status"
-                      initial={{ opacity: 0, y: 10, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 6, scale: 0.97 }}
-                      transition={{ duration: 0.22, ease: LINE_EASE }}
-                      className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-xs text-[var(--ink)] shadow-lg"
-                    >
-                      <span className="inline-flex items-center gap-2 font-medium">
-                        <Check size={14} strokeWidth={2.25} className="shrink-0 text-[#D1D5DB]" />
-                        <span>
-                          Verification code copied to clipboard. Redirecting to AWS...
-                        </span>
-                      </span>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
               </div>
             </motion.div>
           </div>
         </>
-      )}
-    </AnimatePresence>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {redirectFeedback && (
+          <motion.div
+            key="aws-redirect-toast"
+            role="status"
+            initial={{ opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.94 }}
+            transition={{ duration: 0.2, ease: LINE_EASE }}
+            className="pointer-events-none fixed inset-0 z-[80] flex items-center justify-center px-4"
+          >
+            <div className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-5 py-3.5 text-sm font-semibold text-[var(--ink)] shadow-2xl backdrop-blur-md">
+              <Check size={16} strokeWidth={2.4} className="shrink-0 text-[var(--ink)]" />
+              <span>Verification code copied to clipboard. Redirecting to AWS...</span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
