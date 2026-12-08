@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
-import { LINE_EASE, RevealLine } from './MotionPrimitives';
+import { LINE_EASE, SectionHeading } from './MotionPrimitives';
 
 const MODAL_SPRING = { type: 'spring', stiffness: 320, damping: 30, mass: 0.9 };
 
@@ -12,17 +12,19 @@ function MonitorPreview({ src, alt }) {
         src="/images/monitor-frame.png"
         alt=""
         aria-hidden="true"
-        className="relative z-0 block h-auto w-full drop-shadow-[0_18px_36px_rgba(0,0,0,0.22)] dark:drop-shadow-[0_0_1px_rgba(255,255,255,0.28)]"
+        draggable={false}
+        className="relative z-0 block h-auto w-full drop-shadow-[0_18px_36px_rgba(0,0,0,0.22)] dark:invert dark:brightness-95 dark:drop-shadow-[0_14px_28px_rgba(0,0,0,0.65)]"
         loading="lazy"
       />
       <div
         style={{ left: '0.97%', top: '1.37%', width: '98.05%', height: '80.71%' }}
-        className="absolute z-10 overflow-hidden rounded-[4px] bg-[#0D0E12]"
+        className="absolute z-10 flex items-center justify-center overflow-hidden rounded-[4px] bg-[#0D0E12]"
       >
         <img
           src={src}
           alt={alt}
-          className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover/card:scale-[1.025]"
+          draggable={false}
+          className="h-full w-full object-contain object-center transition-transform duration-500 ease-out group-hover/card:scale-[1.02]"
           loading="lazy"
         />
       </div>
@@ -32,16 +34,12 @@ function MonitorPreview({ src, alt }) {
 
 export default function ProjectsSection({ selectedProjectId, onSelectProject }) {
   return (
-    <section id="projects" className="mx-auto w-full max-w-[1800px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
-      <div className="mb-12 border-b border-[var(--border)] pb-4">
-        <h2 className="text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
-          <RevealLine inView duration={0.62}>
-            Selected Projects
-          </RevealLine>
-        </h2>
+    <section id="projects" className="mx-auto w-full max-w-[1520px] px-6 py-16 sm:px-12 sm:py-20 lg:px-20 xl:px-24">
+      <div className="mb-10">
+        <SectionHeading>Selected Projects</SectionHeading>
       </div>
 
-      <div className="space-y-16 lg:space-y-24">
+      <div className="space-y-16 px-2 sm:px-4 lg:space-y-24 lg:px-6">
         {PROJECTS.map((project, index) => {
           const isSelected = selectedProjectId === project.id;
           const coverImage = project.gallery?.[0];
@@ -74,7 +72,7 @@ export default function ProjectsSection({ selectedProjectId, onSelectProject }) 
                     <motion.h3
                       layoutId={isSelected ? undefined : `project-title-${project.id}`}
                       transition={MODAL_SPRING}
-                      className="text-2xl font-bold tracking-tight text-[var(--ink)] transition-colors duration-200 group-hover/card:text-[var(--accent)] sm:text-3xl"
+                      className="text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl"
                     >
                       <button
                         type="button"
@@ -95,7 +93,33 @@ export default function ProjectsSection({ selectedProjectId, onSelectProject }) 
                   </div>
 
                   <p className="mt-4 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
-                    {project.description}
+                    {project.summaryRuns
+                      ? project.summaryRuns.map((run, runIndex) => {
+                          if (run.emphasis === 'bold') {
+                            return (
+                              <strong
+                                key={runIndex}
+                                className="font-semibold text-[var(--ink)]"
+                              >
+                                {run.text}
+                              </strong>
+                            );
+                          }
+                          if (run.emphasis === 'italic') {
+                            return (
+                              <em
+                                key={runIndex}
+                                className="italic text-[var(--ink)]"
+                              >
+                                {run.text}
+                              </em>
+                            );
+                          }
+                          return (
+                            <span key={runIndex}>{run.text}</span>
+                          );
+                        })
+                      : project.description}
                   </p>
 
                   <div className="mt-7 space-y-5 border-t border-[var(--border)] pt-5">
@@ -107,13 +131,13 @@ export default function ProjectsSection({ selectedProjectId, onSelectProject }) 
                       <button
                         type="button"
                         onClick={() => onSelectProject(project)}
-                        className="group/btn inline-flex items-center gap-1.5 font-semibold text-[var(--ink)] transition-opacity hover:opacity-75 focus:outline-none"
+                        className="group/btn inline-flex items-center gap-1.5 font-semibold text-[var(--ink)] transition-colors duration-300 ease-out hover:text-[#9CA3AF] focus:outline-none"
                       >
                         <span>Explore Case Study</span>
                         <ArrowUpRight
                           size={14}
                           strokeWidth={1.9}
-                          className="transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                          className="transition-transform duration-300 ease-out group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
                         />
                       </button>
 
@@ -122,13 +146,13 @@ export default function ProjectsSection({ selectedProjectId, onSelectProject }) 
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/link inline-flex items-center gap-1 font-medium text-[var(--ink-muted)] transition-colors duration-200 hover:text-[var(--ink)]"
+                          className="group/link inline-flex items-center gap-1 font-medium text-[var(--ink-muted)] transition-colors duration-300 ease-out hover:text-[#9CA3AF]"
                         >
                           <span>GitHub</span>
                           <ArrowUpRight
                             size={13}
                             strokeWidth={1.75}
-                            className="transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                            className="transition-transform duration-300 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
                           />
                         </a>
 
@@ -138,13 +162,13 @@ export default function ProjectsSection({ selectedProjectId, onSelectProject }) 
                             target="_blank"
                             rel="noopener noreferrer"
                             whileTap={{ scale: 0.97 }}
-                            className="group/link inline-flex items-center gap-1 font-semibold text-[var(--accent)] transition-opacity duration-200 hover:opacity-80"
+                            className="group/link inline-flex items-center gap-1 font-semibold text-[var(--ink)] transition-colors duration-300 ease-out hover:text-[#9CA3AF]"
                           >
                             <span>Live</span>
                             <ArrowUpRight
                               size={13}
                               strokeWidth={2}
-                              className="transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                              className="transition-transform duration-300 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
                             />
                           </motion.a>
                         )}

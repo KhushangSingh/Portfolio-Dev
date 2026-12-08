@@ -36,12 +36,45 @@ export function RevealLine({
   );
 }
 
+/**
+ * Section heading with enlarged display typography and a left vertical `#9CA3AF` bar
+ * automatically matched to the heading height.
+ */
+export function SectionHeading({ children, className = '' }) {
+  return (
+    <h2
+      className={`inline-flex items-stretch gap-3.5 text-3xl leading-[1.06] font-extrabold tracking-tight text-[var(--ink)] sm:gap-4 sm:text-4xl lg:text-[2.85rem] ${className}`}
+    >
+      <span
+        className="my-[0.04em] w-[5px] shrink-0 self-stretch rounded-full bg-[#9CA3AF] sm:w-[6px]"
+        aria-hidden="true"
+      />
+      <RevealLine inView duration={0.62}>
+        {children}
+      </RevealLine>
+    </h2>
+  );
+}
+
 const VARIANT_CLASSES = {
   primary: 'bg-[var(--ink)] group-hover:opacity-90',
+  accent:
+    'bg-[#6B7280] group-hover:bg-[#4B5563] dark:bg-[#9CA3AF] dark:group-hover:bg-[#D1D5DB]',
+  white: 'border border-[var(--border)] bg-white group-hover:bg-[#E4E4E7]',
   secondary:
-    'border border-[var(--border)] bg-[var(--surface)] group-hover:bg-[var(--surface-hover)]',
+    'border border-[var(--border)] bg-[var(--surface)] group-hover:border-transparent group-hover:bg-[#9CA3AF]',
   elevated:
-    'border border-[var(--border)] bg-[var(--surface-elevated)] group-hover:bg-[var(--surface-hover)]'
+    'border border-[var(--border)] bg-[var(--surface-elevated)] group-hover:border-transparent group-hover:bg-[#9CA3AF]'
+};
+
+const TEXT_CLASSES = {
+  primary: 'text-[var(--bg)] transition-colors duration-300 ease-out',
+  accent: 'text-white transition-colors duration-300 ease-out dark:text-[#09090B]',
+  white: 'text-[#09090B] transition-colors duration-300 ease-out',
+  secondary:
+    'text-[var(--ink)] transition-colors duration-300 ease-out group-hover:text-white dark:group-hover:text-[#09090B]',
+  elevated:
+    'text-[var(--ink)] transition-colors duration-300 ease-out group-hover:text-white dark:group-hover:text-[#09090B]'
 };
 
 /**
@@ -64,7 +97,6 @@ export function MorphButton({
   const btnRef = useRef(null);
   const isInView = useInView(btnRef, { once: true, amount });
   const active = inView ? isInView : true;
-  const isPrimary = variant === 'primary';
   const startY = textFrom === 'above' ? '-125%' : '125%';
   const isCompact = size === 'sm';
 
@@ -77,7 +109,7 @@ export function MorphButton({
       whileTap={{ scale: 0.97 }}
       className={`group relative inline-flex items-center justify-center overflow-hidden rounded-lg font-semibold ${
         isCompact ? 'px-3.5 py-1 text-xs' : 'px-7 py-2.5 text-sm'
-      } ${isPrimary ? 'text-[var(--bg)]' : 'text-[var(--ink)]'}`}
+      } ${TEXT_CLASSES[variant] || TEXT_CLASSES.secondary}`}
     >
       <motion.span
         aria-hidden="true"

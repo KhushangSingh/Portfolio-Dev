@@ -4,10 +4,10 @@ import { RotateCcw } from 'lucide-react';
 import githubData from '../data/github.json';
 import { PROFILE } from '../data/portfolioData';
 import { buildCalendarModel } from '../utils/githubCalendar';
-import { RevealLine } from './MotionPrimitives';
+import { RevealLine, SectionHeading } from './MotionPrimitives';
 
-const LIGHT_RAMP = ['#EBEDF0', '#BAE6FD', '#38BDF8', '#0284C7', '#0369A1'];
-const DARK_RAMP = ['#1C1E22', '#0C4A6E', '#0284C7', '#0EA5E9', '#38BDF8'];
+const LIGHT_RAMP = ['#EBEDF0', '#D1D5DB', '#9CA3AF', '#6B7280', '#374151'];
+const DARK_RAMP = ['#1C1E22', '#3F444E', '#6B7280', '#9CA3AF', '#D1D5DB'];
 
 const VIZ_MODES = [
   { id: 'grid', label: 'Grid' },
@@ -74,7 +74,7 @@ export default function GitHubActivityCanvas({ theme = 'dark' }) {
     const isDark = theme === 'dark';
     const ramp = isDark ? DARK_RAMP : LIGHT_RAMP;
     const inkColor = isDark ? '#F4F4F5' : '#09090B';
-    const accentStroke = isDark ? '#38BDF8' : '#0284C7';
+    const accentStroke = isDark ? '#9CA3AF' : '#6B7280';
 
     const reduced =
       typeof window !== 'undefined' &&
@@ -108,19 +108,15 @@ export default function GitHubActivityCanvas({ theme = 'dark' }) {
       ctx.clearRect(0, 0, w, h);
 
       if (mode === 'grid') {
-        const padX = 16;
+        const padX = 6;
         const availW = w - padX * 2;
-        const pitch = Math.min(
-          26,
-          Math.floor(availW / calendar.cols),
-          Math.floor((h - 16) / 7)
-        );
-        const size = Math.max(4, pitch - 3);
-        const gridW = calendar.cols * pitch;
-        const ox = Math.floor((w - gridW) / 2);
-        const oy = Math.floor((h - 7 * pitch) / 2);
+        const pitchX = Math.max(5, availW / calendar.cols);
+        const pitchY = Math.max(8, Math.min(Math.floor(pitchX + 1), Math.floor((h - 6) / 7)));
+        const size = Math.max(4, Math.min(Math.floor(pitchX - 3), pitchY - 3, 15));
+        const ox = Math.floor((w - calendar.cols * pitchX) / 2);
+        const oy = Math.floor((h - 7 * pitchY) / 2);
 
-        gridHitCacheRef.current = { ox, oy, pitch, size, cols: calendar.cols };
+        gridHitCacheRef.current = { ox, oy, pitchX, pitchY, size, cols: calendar.cols };
 
         calendar.cells.forEach((cell) => {
           const delay = (cell.col + cell.row * 1.4) * 14;
@@ -128,8 +124,8 @@ export default function GitHubActivityCanvas({ theme = 'dark' }) {
           if (p <= 0) return;
 
           const s = p < 1 ? size * clamp(0.25 + 0.75 * easeBack(p), 0, 1.12) : size;
-          const x = ox + cell.col * pitch + (size - s) / 2;
-          const y = oy + cell.row * pitch + (size - s) / 2;
+          const x = ox + cell.col * pitchX + (pitchX - s) / 2;
+          const y = oy + cell.row * pitchY + (pitchY - s) / 2;
           const baseColor = ramp[cell.level];
           ctx.fillStyle =
             p < 0.85 && cell.level > 0 ? mixHex(ramp[4], baseColor, p / 0.85) : baseColor;
@@ -138,11 +134,15 @@ export default function GitHubActivityCanvas({ theme = 'dark' }) {
           ctx.fill();
         });
       } else if (mode === 'skyline') {
-        const pitchX = Math.max(7, Math.min(22, (w - 90) / (calendar.cols + 7)));
-        const pitchY = Math.max(7, Math.min(12, (h - 70) / 9));
-        const barW = pitchX * 0.72;
-        const baseOx = (w - (calendar.cols * pitchX + 7 * 7)) / 2 + 24;
-        const baseOy = h - 28;
+        const topHeadroom = 32;
+        const skewStep = 5;
+        const skewSpan = 6 * skewStep;
+        const pitchX = Math.max(6, (w - 20 - skewSpan) / calendar.cols);
+        const pitchY = Math.max(4, Math.min(6, (h - topHeadroom - 18) / 7));
+        const barW = Math.max(4, Math.min(pitchX * 0.72, 12));
+        const baseOx = Math.floor((w - (calendar.cols * pitchX + skewSpan)) / 2);
+        const baseOy = h - 8;
+        const maxBarH = Math.max(40, baseOy - 6 * pitchY - topHeadroom);
         const zeroBar = isDark ? '#1C1E22' : '#E4E4E7';
         const shadowMix = isDark ? '#0A0B0D' : '#A1A1AA';
 
@@ -155,16 +155,15 @@ export default function GitHubActivityCanvas({ theme = 'dark' }) {
             const p = clamp((t - delay) / 450);
             if (p <= 0) continue;
 
-            const maxBarH = h - 94;
             const targetH =
               3 + Math.sqrt(cell.count) * (maxBarH / Math.sqrt(Math.max(1, calendar.peakCell.count)));
             const barH = targetH * clamp(easeBack(p), 0, 1.05);
 
-            const sx = baseOx + col * pitchX + (6 - row) * 5.5;
+            const sx = baseOx + col * pitchX + (6 - row) * skewStep;
             const sy = baseOy - (6 - row) * pitchY;
 
-            const depthDx = 4.2;
-            const depthDy = -3.4;
+            const depthDx = 4;
+            const depthDy = -3.2;
 
             const frontCol = cell.level === 0 ? zeroBar : ramp[cell.level];
             const sideCol = mixHex(frontCol, shadowMix, 0.42);
@@ -196,26 +195,28 @@ export default function GitHubActivityCanvas({ theme = 'dark' }) {
         const leaderP = clamp((t - 1100) / 420);
         if (leaderP > 0 && calendar.peakCell.count > 0) {
           const pk = calendar.peakCell;
-          const sx = baseOx + pk.col * pitchX + (6 - pk.row) * 5.5 + barW * 0.5;
-          const sy = baseOy - (6 - pk.row) * pitchY - (3 + (h - 94));
+          const pkBarH = 3 + maxBarH;
+          const sx = baseOx + pk.col * pitchX + (6 - pk.row) * skewStep + barW * 0.5;
+          const barTopY = baseOy - (6 - pk.row) * pitchY - pkBarH;
+          const elbowY = Math.max(18, barTopY - 8);
           const flipLeft = pk.col > calendar.cols * 0.65;
           const label = `Peak: ${pk.count} on ${pk.date}`;
           ctx.globalAlpha = leaderP;
           ctx.strokeStyle = accentStroke;
           ctx.lineWidth = 1.2;
-          ctx.font = '600 11px "JetBrains Mono", monospace';
+          ctx.font = '600 11px "Inter", sans-serif';
           const textW = ctx.measureText(label).width;
-          const elbowX = flipLeft ? sx - 18 : sx + 18;
+          const elbowX = flipLeft ? sx - 16 : sx + 16;
           const endX = flipLeft ? elbowX - textW - 12 : elbowX + textW + 12;
 
           ctx.beginPath();
-          ctx.moveTo(sx, sy + 14);
-          ctx.lineTo(elbowX, sy - 6);
-          ctx.lineTo(endX, sy - 6);
+          ctx.moveTo(sx, barTopY - 1);
+          ctx.lineTo(elbowX, elbowY);
+          ctx.lineTo(endX, elbowY);
           ctx.stroke();
 
           ctx.fillStyle = inkColor;
-          ctx.fillText(label, flipLeft ? endX + 4 : elbowX + 6, sy - 12);
+          ctx.fillText(label, flipLeft ? endX + 4 : elbowX + 6, elbowY - 5);
           ctx.globalAlpha = 1;
         }
       }
@@ -245,17 +246,21 @@ export default function GitHubActivityCanvas({ theme = 'dark' }) {
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
 
-    const { ox, oy, pitch, size } = gridHitCacheRef.current;
-    const col = Math.floor((x - ox) / pitch);
-    const row = Math.floor((y - oy) / pitch);
+    const { ox, oy, pitchX, pitchY, size } = gridHitCacheRef.current;
+    const col = Math.floor((x - ox) / pitchX);
+    const row = Math.floor((y - oy) / pitchY);
+    const cellPadX = (pitchX - size) / 2;
+    const cellPadY = (pitchY - size) / 2;
 
     if (
       col < 0 ||
       col >= calendar.cols ||
       row < 0 ||
       row > 6 ||
-      x - (ox + col * pitch) > size ||
-      y - (oy + row * pitch) > size
+      x - (ox + col * pitchX) < cellPadX ||
+      x - (ox + col * pitchX) > cellPadX + size ||
+      y - (oy + row * pitchY) < cellPadY ||
+      y - (oy + row * pitchY) > cellPadY + size
     ) {
       if (hoverInfo) setHoverInfo(null);
       return;
@@ -283,20 +288,16 @@ export default function GitHubActivityCanvas({ theme = 'dark' }) {
 
   return (
     <section
-      id="github"
+      id="github-activity"
       ref={wrapRef}
-      className="mx-auto w-full max-w-[1800px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12"
+      className="mx-auto w-full max-w-[1520px] px-6 py-12 sm:px-12 sm:py-16 lg:px-20 xl:px-24"
     >
-      <div className="mb-8 border-b border-[var(--border)] pb-4">
-        <h2 className="text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
-          <RevealLine inView duration={0.62}>
-            GitHub Activity
-          </RevealLine>
-        </h2>
+      <div className="mb-8">
+        <SectionHeading>GitHub Activity</SectionHeading>
       </div>
 
-      <div className="relative rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
-        <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-center">
+      <div className="relative mx-auto w-full max-w-[1060px] rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+        <div className="mb-3 flex flex-col justify-between gap-2.5 border-b border-[var(--border)] pb-3 sm:flex-row sm:items-center">
           <div className="font-mono text-xs text-[var(--ink-muted)] sm:text-sm">
             <RevealLine inView delay={0.08} duration={0.55}>
               <span>
@@ -305,7 +306,7 @@ export default function GitHubActivityCanvas({ theme = 'dark' }) {
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[var(--ink)] underline decoration-[var(--border)] underline-offset-4 transition-colors duration-200 hover:text-[var(--accent)]"
+                  className="font-semibold text-[var(--ink)] underline decoration-[var(--border)] underline-offset-4 transition-colors duration-300 ease-out hover:text-[#9CA3AF]"
                 >
                   {PROFILE.githubHandle}
                 </a>
@@ -326,7 +327,7 @@ export default function GitHubActivityCanvas({ theme = 'dark' }) {
                       setMode(item.id);
                       setHoverInfo(null);
                     }}
-                    className={`relative rounded-md px-3 py-1 text-xs transition-colors duration-200 ${
+                    className={`relative rounded-md px-3 py-1 text-xs transition-colors duration-300 ease-out ${
                       active
                         ? 'font-semibold text-[var(--bg)]'
                         : 'text-[var(--ink-subtle)] hover:text-[var(--ink)]'
@@ -351,7 +352,7 @@ export default function GitHubActivityCanvas({ theme = 'dark' }) {
               onClick={handleReplay}
               aria-label="Replay GitHub activity animation"
               whileTap={{ scale: 0.97 }}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--ink-muted)] transition-colors duration-200 hover:bg-[var(--surface-hover)] hover:text-[var(--ink)]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] text-[var(--ink-muted)] transition-colors duration-300 ease-out hover:border-[#9CA3AF] hover:bg-[var(--surface-hover)] hover:text-[#9CA3AF]"
             >
               <RotateCcw size={14} strokeWidth={1.75} />
             </motion.button>
@@ -363,7 +364,7 @@ export default function GitHubActivityCanvas({ theme = 'dark' }) {
             ref={canvasRef}
             onMouseMove={handleCanvasMove}
             onMouseLeave={() => setHoverInfo(null)}
-            className="h-[230px] w-full sm:h-[270px]"
+            className="h-[164px] w-full sm:h-[192px]"
             aria-label="GitHub annual contribution graph"
           />
 

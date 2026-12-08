@@ -31,11 +31,10 @@ export const TECHNICAL_SKILLS = [
     label: 'Languages',
     span: 'lg:col-span-2',
     items: [
-      { id: 'typescript', name: 'TypeScript' },
-      { id: 'javascript', name: 'JavaScript' },
       { id: 'java', name: 'Java' },
-      { id: 'python', name: 'Python' },
-      { id: 'sql', name: 'SQL' }
+      { id: 'javascript', name: 'JavaScript' },
+      { id: 'typescript', name: 'TypeScript' },
+      { id: 'python', name: 'Python' }
     ]
   },
   {
@@ -44,8 +43,8 @@ export const TECHNICAL_SKILLS = [
     span: 'lg:col-span-2',
     items: [
       { id: 'react', name: 'React' },
-      { id: 'nextjs', name: 'Next.js' },
       { id: 'tailwind', name: 'Tailwind CSS' },
+      { id: 'nextjs', name: 'Next.js' },
       { id: 'framer', name: 'Framer Motion' },
       { id: 'components', name: 'Component Libraries' }
     ]
@@ -56,8 +55,8 @@ export const TECHNICAL_SKILLS = [
     span: 'lg:col-span-2',
     items: [
       { id: 'figma', name: 'Figma' },
-      { id: 'design-systems', name: 'Design Systems' },
-      { id: 'prototyping', name: 'Prototyping' }
+      { id: 'prototyping', name: 'Prototyping' },
+      { id: 'design-systems', name: 'Design Systems' }
     ]
   },
   {
@@ -68,9 +67,10 @@ export const TECHNICAL_SKILLS = [
       { id: 'nodejs', name: 'Node.js' },
       { id: 'express', name: 'Express' },
       { id: 'rest', name: 'REST APIs' },
-      { id: 'socketio', name: 'Socket.io' },
       { id: 'mongodb', name: 'MongoDB' },
       { id: 'mysql', name: 'MySQL' },
+      { id: 'postgresql', name: 'PostgreSQL' },
+      { id: 'socketio', name: 'Socket.io' },
       { id: 'dotnet', name: 'ASP.NET Core MVC' }
     ]
   },
@@ -80,53 +80,67 @@ export const TECHNICAL_SKILLS = [
     span: 'lg:col-span-3',
     items: [
       { id: 'aws', name: 'AWS' },
-      { id: 'git', name: 'Git' },
+      { id: 'gcloud', name: 'Google Cloud Console' },
+      { id: 'supabase', name: 'Supabase' },
+      { id: 'cloudflare', name: 'Cloudflare' },
       { id: 'vercel', name: 'Vercel' },
       { id: 'render', name: 'Render' },
-      { id: 'chrome', name: 'Chrome Extensions' },
-      { id: 'vscode', name: 'VS Code Extensions' }
+      { id: 'git', name: 'Git' },
+      { id: 'postman', name: 'Postman' },
+      { id: 'playwright', name: 'Playwright' },
+      { id: 'vscode', name: 'VS Code' },
+      { id: 'antigravity', name: 'Antigravity' },
+      { id: 'codex', name: 'Codex' },
+      { id: 'claude', name: 'Claude' }
     ]
   }
 ];
 
 export const PROJECTS = [
   {
-    id: 'glasio-ui',
-    title: 'Glasio UI',
-    year: '2026',
-    description:
-      'Open-source React/Next.js glassmorphic component library published on npm, paired with companion VS Code scaffolding extensions and zero-bloat TypeScript primitives.',
-    stackLine: 'React · Next.js · TypeScript · Tailwind CSS · npm · VS Code API',
-    github: 'https://github.com/KhushangSingh/Glasio-UI',
-    live: null,
-    role: 'Creator & Core Maintainer',
-    highlights: [
-      'Engineered and published modular, accessible React/Next.js UI primitives on npm inside a structured monorepo.',
-      'Built companion VS Code and IDE extensions plus CLI tooling to automate component scaffolding.',
-      'Optimized bundle tree-shaking and strict TypeScript ergonomics with zero runtime dependencies bloat.'
-    ],
-    gallery: [
-      '/images/projects/glasio/Glasio-Hero.png',
-      '/images/projects/glasio/Glasio-ComponentPreview.png',
-      '/images/projects/glasio/Glasio-CodeUsage.png',
-      '/images/projects/glasio/Glasio-DocsIntro.png',
-      '/images/projects/glasio/Glasio-ShowcaseFooter.png'
-    ]
-  },
-  {
     id: 'otakucircle',
     title: 'OtakuCircle',
     year: '2025',
     description:
       'Hybrid microservice social discovery platform uniting a MERN REST core with a Python ML engine for low-latency recommendations, semantic search plus shared watch histories.',
-    stackLine: 'MongoDB · Express · React · Node.js · Python ML · Render',
+    summaryRuns: [
+      { text: 'Hybrid ' },
+      { text: 'microservice social discovery platform', emphasis: 'bold' },
+      { text: ' uniting a ' },
+      { text: 'MERN REST core', emphasis: 'italic' },
+      { text: ' with a ' },
+      { text: 'Python ML engine', emphasis: 'bold' },
+      { text: ' for low-latency recommendations, ' },
+      { text: 'semantic search', emphasis: 'italic' },
+      { text: ' plus shared watch histories.' }
+    ],
+    stackLine: 'MongoDB · Express · React · Node.js · Python Flask · Render',
     github: 'https://github.com/KhushangSingh/OtakuCircle',
     live: 'https://otakucircle.vercel.app',
     role: 'Sole Full-Stack Engineer',
+    specs: [
+      { label: 'Architecture', value: 'MERN + Python Flask' },
+      { label: 'Recommendation Engine', value: 'Vector Cosine Similarity' },
+      { label: 'Core Experience', value: 'Semantic Search & Feeds' },
+      { label: 'Deployment', value: 'Vercel + Render' }
+    ],
     highlights: [
-      'Architected a hybrid Node.js + Python Flask microservice pipeline computing vector similarity recommendations and semantic search.',
-      'Reduced cross-service latency through structured API caching and clean data normalization between Express and ML endpoints.',
-      'Built friend activity feeds, collaborative watchlists plus multi-tab analytics views.'
+      {
+        title: 'Hybrid ML Pipeline',
+        detail: 'Paired an Express REST core with a Flask vector similarity service for personalized picks.'
+      },
+      {
+        title: 'Semantic Discovery',
+        detail: 'Built intent-aware title search plus trending carousels without heavy client waterfalls.'
+      },
+      {
+        title: 'Cross-Service Caching',
+        detail: 'Normalized payloads and cached repeated ML lookups to keep feed latency low.'
+      },
+      {
+        title: 'Social Tracking',
+        detail: 'Added friend activity streams, shared watchlists and multi-tab profile analytics.'
+      }
     ],
     gallery: [
       '/images/projects/otakucircle/OC-LandingPage.png',
@@ -144,14 +158,42 @@ export const PROJECTS = [
     year: '2025',
     description:
       'Real-time hackathon and student team-matching platform featuring skill-verified discovery and a Socket.io-driven Request & Approval onboarding pipeline.',
+    summaryRuns: [
+      { text: 'Real-time ', emphasis: 'italic' },
+      { text: 'hackathon & student team-matching platform', emphasis: 'bold' },
+      { text: ' featuring ' },
+      { text: 'skill-verified discovery', emphasis: 'italic' },
+      { text: ' and a ' },
+      { text: 'Socket.io-driven Request & Approval', emphasis: 'bold' },
+      { text: ' onboarding pipeline.' }
+    ],
     stackLine: 'React · Node.js · Express · MongoDB · Socket.io',
     github: 'https://github.com/KhushangSingh/ClanForge',
-    live: null,
+    live: 'https://clanforge.vercel.app/',
     role: 'Sole Full-Stack Engineer',
+    specs: [
+      { label: 'Architecture', value: 'MERN + Socket.io' },
+      { label: 'Discovery Model', value: 'Skill-Indexed Schemas' },
+      { label: 'Onboarding Flow', value: 'Live Request & Approval' },
+      { label: 'Backend Safety', value: 'Role & Slot Guards' }
+    ],
     highlights: [
-      'Designed skill-indexed MongoDB schemas to match engineering teammates by verified technical competencies.',
-      'Implemented a real-time Request & Approval workflow over Socket.io so team leads inspect applicant skills live before onboarding.',
-      'Enforced server-side role guards and deterministic squad slot accounting across REST routes.'
+      {
+        title: 'Verified Skill Matching',
+        detail: 'Indexed MongoDB team schemas to surface teammates by verified technical competencies.'
+      },
+      {
+        title: 'Realtime Onboarding',
+        detail: 'Streamed Socket.io applicant requests so leads review skills and approve live.'
+      },
+      {
+        title: 'Deterministic Slots',
+        detail: 'Enforced atomic squad capacity checks and route-level role permissions.'
+      },
+      {
+        title: 'Squad Workspace',
+        detail: 'Built create-squad flows, joined roster views and searchable open-team cards.'
+      }
     ],
     gallery: [
       '/images/projects/clanforge/SS-CoverPage.png',
@@ -162,19 +204,100 @@ export const PROJECTS = [
     ]
   },
   {
+    id: 'glasio-ui',
+    title: 'Glasio UI',
+    year: '2026',
+    description:
+      'Open-source React/Next.js glassmorphic component library published on npm, paired with companion VS Code scaffolding extensions and zero-bloat TypeScript primitives.',
+    summaryRuns: [
+      { text: 'Open-source ' },
+      { text: 'React/Next.js glassmorphic component library', emphasis: 'bold' },
+      { text: ' published on ' },
+      { text: 'npm', emphasis: 'italic' },
+      { text: ', paired with ' },
+      { text: 'companion VS Code scaffolding extensions', emphasis: 'bold' },
+      { text: ' and ' },
+      { text: 'zero-bloat TypeScript primitives', emphasis: 'italic' },
+      { text: '.' }
+    ],
+    stackLine: 'React · Next.js · TypeScript · Tailwind CSS · npm · VS Code API',
+    github: 'https://github.com/KhushangSingh/Glasio-UI',
+    live: 'https://glasioui.vercel.app/',
+    role: 'Creator & Core Maintainer',
+    specs: [
+      { label: 'Package Registry', value: 'Published on npm' },
+      { label: 'IDE Extensions', value: 'VS Code & Antigravity' },
+      { label: 'Primitives', value: 'React · Next.js · TS' },
+      { label: 'Runtime Design', value: 'Tree-Shakeable CSS' }
+    ],
+    highlights: [
+      {
+        title: 'Zero-Bloat Primitives',
+        detail: 'Built modular Tailwind + Framer Motion glass components with strict TypeScript types.'
+      },
+      {
+        title: 'One-Click Docs Site',
+        detail: 'Shipped interactive component previews with instant copy-paste code and background toggles.'
+      },
+      {
+        title: 'Custom IDE Tooling',
+        detail: 'Published VS Code and Google Antigravity snippet extensions to scaffold UI faster.'
+      },
+      {
+        title: 'Monorepo Packaging',
+        detail: 'Configured clean ESM exports and tree-shaking with zero heavy runtime overhead.'
+      }
+    ],
+    gallery: [
+      '/images/projects/glasio/Glasio-Hero.png',
+      '/images/projects/glasio/Glasio-ComponentPreview.png',
+      '/images/projects/glasio/Glasio-CodeUsage.png',
+      '/images/projects/glasio/Glasio-DocsIntro.png',
+      '/images/projects/glasio/Glasio-ShowcaseFooter.png'
+    ]
+  },
+  {
     id: 'ledgerly',
     title: 'Ledgerly',
     year: '2026',
     description:
       'Full-stack developer resource hub with custom domain tagging and private notes, paired with a Google Chrome Extension for one-click cloud tab capture.',
+    summaryRuns: [
+      { text: 'Full-stack ' },
+      { text: 'developer resource hub', emphasis: 'bold' },
+      { text: ' with custom ' },
+      { text: 'domain tagging', emphasis: 'italic' },
+      { text: ' and private notes, paired with a ' },
+      { text: 'Google Chrome Extension', emphasis: 'bold' },
+      { text: ' for one-click cloud tab capture.' }
+    ],
     stackLine: 'MERN Stack · Chrome Extensions API · Vercel · Render',
     github: 'https://github.com/KhushangSingh/Ledgerly',
-    live: null,
+    live: 'https://ledgerly-ks.vercel.app/',
     role: 'Sole Full-Stack & Extension Engineer',
+    specs: [
+      { label: 'Browser Capture', value: 'Manifest V3 Extension' },
+      { label: 'Web Platform', value: 'MERN + OAuth Sessions' },
+      { label: 'Organization', value: 'Domain Tags & Vault' },
+      { label: 'Deployment', value: 'Vercel + Render' }
+    ],
     highlights: [
-      'Developed a companion Manifest V3 Google Chrome Extension capturing active browser tabs directly into cloud-synced stacks.',
-      'Built categorized bookmark indexing, private contextual annotations, OAuth sessions plus global search filtering.',
-      'Deployed decoupled client/server infrastructure across Vercel and Render.'
+      {
+        title: 'One-Click Tab Capture',
+        detail: 'Engineered a Manifest V3 Chrome Extension syncing active browser tabs into cloud stacks.'
+      },
+      {
+        title: 'Structured Link Hub',
+        detail: 'Built category grid views, nested collections and instant keyword/domain search.'
+      },
+      {
+        title: 'Private Note Vault',
+        detail: 'Added contextual developer annotations alongside encrypted/private bookmark spaces.'
+      },
+      {
+        title: 'Decoupled Hosting',
+        detail: 'Connected Vite/React client on Vercel to Express/MongoDB services on Render.'
+      }
     ],
     gallery: [
       '/images/projects/ledgerly/Ledgerly-LandingPage.png',
@@ -190,30 +313,36 @@ export const PROJECTS = [
 
 export const EXPERIENCE = [
   {
+    id: 'mponline',
     role: 'Software Engineering & AI/ML Intern',
     org: 'MPOnline Limited',
-    period: 'May 2026 – Aug 2026',
+    logo: 'mponline',
+    period: 'May 2026 – Jul 2026',
     bullets: [
       'Developed an ASP.NET Core MVC Library Management System with structured relational data workflows.',
       'Contributed to applied AI/ML engineering workflows and backend service integration.'
     ]
   },
   {
-    role: 'Frontend Developer Intern',
-    org: 'Pegorion Software Solutions Pvt.',
-    period: 'Sept 2025',
-    bullets: [
-      'Built and refined production React frontend components focusing on responsive multi-device layouts.',
-      'Maintained UI state consistency and clean modular component architecture.'
-    ]
-  },
-  {
+    id: 'gfg-vitb',
     role: 'Vice-President',
     org: 'GeeksforGeeks Student Chapter, VIT Bhopal',
-    period: 'June 2025 – July 2026',
+    logo: 'geeksforgeeks',
+    period: 'Oct 2024 – Jul 2026',
     bullets: [
       'Led campus-wide technical initiatives, hackathons plus coding workshops across engineering cohorts.',
       'Coordinated core engineering teams and aligned execution alongside faculty coordinators.'
+    ]
+  },
+  {
+    id: 'evclub-vitb',
+    role: 'UI/UX & Design Lead',
+    org: 'The Electric Vehicle Club, VIT Bhopal',
+    logo: 'evclub',
+    period: 'Oct 2024 – Mar 2025',
+    bullets: [
+      'Led end-to-end visual strategy alongside UI/UX design and frontend development for the official club website.',
+      'Managed a collaborative design team while standardizing component workflows across digital releases.'
     ]
   }
 ];
@@ -228,13 +357,13 @@ export const EDUCATION = {
 export const CREDENTIALS = [
   {
     id: 'aws-ai-practitioner',
+    provider: 'aws',
     title: 'AWS Certified AI Practitioner',
     detail: 'Amazon Web Services · AIF-C01',
     issuer: 'Amazon Web Services (AWS)',
     date: 'Issued Oct 26, 2026 · Expires Oct 26, 2029',
     validationNumber: '307fc783314545edb5e03302382baa41',
     image: '/images/certs/aws-certified-ai-practitioner-certificate.png',
-    certificateUrl: '/images/certs/aws-certified-ai-practitioner-certificate.pdf',
     summary:
       'Certification validating practical knowledge of artificial intelligence, machine learning, generative AI workflows plus governance across managed AWS services.',
     highlights: [
@@ -247,6 +376,7 @@ export const CREDENTIALS = [
   },
   {
     id: 'aws-cloud-support-associate',
+    provider: 'aws',
     title: 'AWS Cloud Support Associate',
     detail: 'AWS / Coursera · 7-Course Certificate',
     issuer: 'Amazon Web Services · Coursera',
@@ -264,6 +394,7 @@ export const CREDENTIALS = [
   },
   {
     id: 'fullstack-web-development',
+    provider: 'udemy',
     title: 'Full-Stack Web Development Bootcamp',
     detail: 'Udemy · MERN & Web Engineering · 61.5 hrs',
     issuer: 'Udemy · Dr. Angela Yu',
@@ -281,7 +412,26 @@ export const CREDENTIALS = [
     verificationLabel: 'Verify on Udemy'
   },
   {
+    id: 'google-cloud-llm',
+    provider: 'google',
+    title: 'Introduction to Large Language Models',
+    detail: 'Google Cloud (Coursera) · Generative AI',
+    issuer: 'Google Cloud · Coursera',
+    date: 'Issued Nov 12, 2025',
+    image: '/images/certs/google-cloud-llm.png',
+    summary:
+      'Foundational Google Cloud credential covering large language model architectures, real-world enterprise use cases plus prompt tuning workflows.',
+    highlights: [
+      'Core LLM capabilities, instruction tuning and context-window trade-offs.',
+      'Prompt engineering patterns for summarization, extraction and code assistance.',
+      'Integrating Google Cloud generative AI tooling into product workflows.'
+    ],
+    verificationUrl: 'https://coursera.org/verify/L1G6R2XQS6ZJ',
+    verificationLabel: 'Verify on Coursera'
+  },
+  {
     id: 'google-ux-design',
+    provider: 'google',
     title: 'Google UX Design',
     detail: 'Google / Coursera · 7-Course Certificate',
     issuer: 'Google · Coursera',
@@ -295,6 +445,24 @@ export const CREDENTIALS = [
       'Translating accessibility standards and design craft into production frontend UI.'
     ],
     verificationUrl: 'https://coursera.org/verify/professional-cert/CZ3FPEDRYFT2',
+    verificationLabel: 'Verify on Coursera'
+  },
+  {
+    id: 'google-project-management',
+    provider: 'google',
+    title: 'Google Project Management',
+    detail: 'Google / Coursera · 7-Course Certificate',
+    issuer: 'Google · Coursera',
+    date: 'Issued Dec 31, 2025',
+    image: '/images/certs/google-project-management.png',
+    summary:
+      'Seven-course professional credential covering Agile Scrum delivery, sprint scoping, risk mitigation alongside cross-functional product execution.',
+    highlights: [
+      'Agile ceremonies, backlog prioritization and iterative software milestone planning.',
+      'Project scoping, stakeholder communication and structured risk management.',
+      'Bridging engineering schedules with clear product delivery workflows.'
+    ],
+    verificationUrl: 'https://coursera.org/verify/professional-cert/ACRROX4GT3O0',
     verificationLabel: 'Verify on Coursera'
   }
 ];
