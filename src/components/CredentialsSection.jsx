@@ -13,7 +13,7 @@ export default function CredentialsSection({ selectedCredentialId, onSelectCrede
       className="mx-auto w-full max-w-[1520px] px-6 py-16 sm:px-12 sm:py-20 lg:px-20 xl:px-24"
     >
       <div className="mb-8">
-        <SectionHeading>Credentials &amp; Certifications</SectionHeading>
+        <SectionHeading>Certifications</SectionHeading>
       </div>
 
       <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">

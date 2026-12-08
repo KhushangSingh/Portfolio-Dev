@@ -217,16 +217,16 @@ export default function App() {
               }
               onSelectProject={(item) => setModalSelection({ type: 'project', item })}
             />
-            <AboutSection />
             <SkillsSection />
             <GitHubActivityCanvas theme={theme} />
-            <ExperienceSection />
             <CredentialsSection
               selectedCredentialId={
                 modalSelection?.type === 'credential' ? modalSelection.item.id : null
               }
               onSelectCredential={(item) => setModalSelection({ type: 'credential', item })}
             />
+            <ExperienceSection />
+            <AboutSection />
           </main>
 
           <FooterContact />

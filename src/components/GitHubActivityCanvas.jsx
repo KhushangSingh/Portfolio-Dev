@@ -6,8 +6,8 @@ import { PROFILE } from '../data/portfolioData';
 import { buildCalendarModel } from '../utils/githubCalendar';
 import { RevealLine, SectionHeading } from './MotionPrimitives';
 
-const LIGHT_RAMP = ['#EBEDF0', '#D1D5DB', '#9CA3AF', '#6B7280', '#374151'];
-const DARK_RAMP = ['#1C1E22', '#3F444E', '#6B7280', '#9CA3AF', '#D1D5DB'];
+const LIGHT_RAMP = ['#EBEDF0', '#9BE9A8', '#40C463', '#30A14E', '#216E39'];
+const DARK_RAMP = ['#161B22', '#0E4429', '#006D32', '#26A641', '#39D353'];
 
 const VIZ_MODES = [
   { id: 'grid', label: 'Grid' },
@@ -35,7 +35,7 @@ function mixHex(a, b, t) {
   return `rgb(${Math.round(ar + (br - ar) * k)}, ${Math.round(ag + (bg - ag) * k)}, ${Math.round(ab + (bb - ab) * k)})`;
 }
 
-export default function GitHubActivityCanvas({ theme = 'dark' }) {
+export default function GitHubActivityCanvas({ theme = 'light' }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const gridHitCacheRef = useRef({ ox: 0, oy: 0, pitch: 1, size: 1, cols: 53 });
@@ -74,7 +74,7 @@ export default function GitHubActivityCanvas({ theme = 'dark' }) {
     const isDark = theme === 'dark';
     const ramp = isDark ? DARK_RAMP : LIGHT_RAMP;
     const inkColor = isDark ? '#F4F4F5' : '#09090B';
-    const accentStroke = isDark ? '#9CA3AF' : '#6B7280';
+    const accentStroke = isDark ? '#39D353' : '#216E39';
 
     const reduced =
       typeof window !== 'undefined' &&
@@ -143,7 +143,7 @@ export default function GitHubActivityCanvas({ theme = 'dark' }) {
         const baseOx = Math.floor((w - (calendar.cols * pitchX + skewSpan)) / 2);
         const baseOy = h - 8;
         const maxBarH = Math.max(40, baseOy - 6 * pitchY - topHeadroom);
-        const zeroBar = isDark ? '#1C1E22' : '#E4E4E7';
+        const zeroBar = isDark ? '#161B22' : '#EBEDF0';
         const shadowMix = isDark ? '#0A0B0D' : '#A1A1AA';
 
         for (let row = 0; row < 7; row += 1) {

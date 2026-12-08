@@ -5,11 +5,9 @@ import { LINE_EASE, RevealLine } from './MotionPrimitives';
 
 const NAV_LINKS = [
   { label: 'Projects', href: '#projects' },
-  { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Activity', href: '#github-activity' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Credentials', href: '#certifications' },
+  { label: 'Certificates', href: '#certifications' },
+  { label: 'About Me', href: '#about' },
   { label: 'Contact', href: '#contact' }
 ];
 
@@ -53,7 +51,7 @@ export default function Navbar({ theme, onToggleTheme }) {
             href={PROFILE.resumeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center text-xs font-semibold text-[var(--ink)] transition-colors duration-300 ease-out hover:text-[#9CA3AF]"
+            className="group inline-flex items-center text-xs font-semibold text-[var(--ink)]"
           >
             <RevealLine delay={0.28} duration={0.55}>
               <span className="inline-flex items-center gap-1">

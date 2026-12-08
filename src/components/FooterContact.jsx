@@ -46,7 +46,7 @@ export default function FooterContact() {
                 transition={{ duration: 0.65, ease: LINE_EASE }}
                 className="block py-[0.12em]"
               >
-                Get in <span className="text-[#9CA3AF]">Contact</span>
+                Get in <span className="text-[#9CA3AF]">Contact.</span>
               </motion.span>
             </span>
           </h2>
@@ -73,23 +73,23 @@ export default function FooterContact() {
                   <motion.button
                     type="button"
                     onClick={handleCopyEmail}
+                    aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
                     whileTap={{ scale: 0.97 }}
-                    className="group inline-flex flex-wrap items-center gap-2.5 text-left text-sm font-semibold text-[var(--ink)] transition-colors duration-300 ease-out hover:text-[#9CA3AF] sm:text-base"
+                    className="group inline-flex flex-wrap items-center gap-2.5 text-left text-sm font-semibold text-[var(--ink)] sm:text-base"
                   >
                     <span className="break-all">{PROFILE.email}</span>
 
                     <AnimatePresence mode="wait" initial={false}>
                       {copied ? (
                         <motion.span
-                          key="copied-badge"
+                          key="copied-icon"
                           initial={{ scale: 0.72, opacity: 0 }}
                           animate={{ scale: 1, opacity: 1 }}
                           exit={{ scale: 0.72, opacity: 0 }}
                           transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-                          className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#D1D5DB]"
+                          className="inline-flex shrink-0 text-[var(--ink)]"
                         >
-                          <Check size={12} strokeWidth={2.25} />
-                          Copied
+                          <Check size={15} strokeWidth={2.25} />
                         </motion.span>
                       ) : (
                         <motion.span
@@ -167,24 +167,31 @@ export default function FooterContact() {
         ref={wordmarkRef}
         className="mx-auto mt-12 w-full max-w-[1520px] px-6 pb-0 sm:mt-14 sm:px-12 lg:px-20 xl:px-24"
       >
-        <div className="relative z-10 -mb-1 flex justify-end text-[11px] font-semibold tracking-wider text-[#9CA3AF] sm:-mb-2 sm:text-xs">
-          <p className="overflow-hidden">
-            <RevealLine inView delay={0.05} duration={0.55} padClass="py-0">
-              © 2026
-            </RevealLine>
-          </p>
-        </div>
+        <div className="w-full text-center" style={{ containerType: 'inline-size' }}>
+          <div className="inline-flex flex-col items-end">
+            <div
+              style={{ paddingRight: '0.45cqw' }}
+              className="relative z-10 -mb-1 text-[11px] font-semibold tracking-wider text-[#9CA3AF] sm:-mb-2 sm:text-xs"
+            >
+              <p className="overflow-hidden">
+                <RevealLine inView delay={0.05} duration={0.55} padClass="py-0">
+                  © 2026
+                </RevealLine>
+              </p>
+            </div>
 
-        <div className="w-full overflow-hidden" style={{ containerType: 'inline-size' }}>
-          <motion.p
-            initial={reduced ? false : { y: '105%' }}
-            animate={wordmarkInView || reduced ? { y: '0%' } : { y: '105%' }}
-            transition={{ duration: 0.85, ease: LINE_EASE }}
-            style={{ fontSize: '11.35cqw' }}
-            className="translate-y-[0.09em] bg-gradient-to-b from-[#6B7280] via-[#4B5563] to-[#374151] bg-clip-text text-center leading-[0.74] font-extrabold tracking-[-0.045em] whitespace-nowrap text-transparent uppercase select-none dark:from-[#B4BBC6] dark:via-[#7B8492] dark:to-[#3F4754]"
-          >
-            Khushang Singh
-          </motion.p>
+            <div className="overflow-hidden">
+              <motion.p
+                initial={reduced ? false : { y: '105%' }}
+                animate={wordmarkInView || reduced ? { y: '0%' } : { y: '105%' }}
+                transition={{ duration: 0.85, ease: LINE_EASE }}
+                style={{ fontSize: '11.35cqw' }}
+                className="translate-y-[0.09em] bg-gradient-to-b from-[#6B7280] via-[#4B5563] to-[#374151] bg-clip-text text-center leading-[0.74] font-extrabold tracking-[-0.045em] whitespace-nowrap text-transparent uppercase select-none dark:from-[#B4BBC6] dark:via-[#7B8492] dark:to-[#3F4754]"
+              >
+                Khushang Singh
+              </motion.p>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
